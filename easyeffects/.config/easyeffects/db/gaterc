@@ -1,0 +1,8 @@
+[sie][Gate#0]
+attack=5
+curveThreshold=-40
+hysteresis=true
+hysteresisThreshold=-3
+hysteresisZone=-1
+reduction=-12
+release=250

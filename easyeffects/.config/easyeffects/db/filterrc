@@ -1,0 +1,8 @@
+[sie][Filter#0]
+frequency=80
+slope=6
+type=1
+
+[sie][Filter#1]
+bypass=true
+frequency=6000
