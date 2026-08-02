@@ -110,6 +110,19 @@ return {
       },
     },
   },
+  "neovim/nvim-lspconfig",
+  opts = {
+    servers = {
+      clangd = {
+        cmd = {
+          "clangd",
+          "--query-driver=/usr/bin/clang,/usr/bin/gcc", -- Allows system compilers
+          "--extra-arg=-I/usr/local/include", -- <--- CRITICAL: Finds cs50.h
+          "--extra-arg=-L/usr/local/lib", -- Finds libcs50
+        },
+      },
+    },
+  },
 
   -- for typescript, LazyVim also includes extra specs to properly setup lspconfig,
   -- treesitter, mason and typescript.nvim. So instead of the above, you can use:

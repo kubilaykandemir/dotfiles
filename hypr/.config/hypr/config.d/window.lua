@@ -47,3 +47,14 @@ hl.window_rule({
 	move = "20 monitor_h-120",
 	float = true,
 })
+
+hl.config({
+	general = {
+		allow_tearing = true,
+	},
+})
+
+hl.window_rule({
+	match = { class = "cs2" },
+	immediate = true,
+})
