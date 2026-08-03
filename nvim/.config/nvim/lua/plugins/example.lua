@@ -116,9 +116,28 @@ return {
       clangd = {
         cmd = {
           "clangd",
-          "--query-driver=/usr/bin/clang,/usr/bin/gcc", -- Allows system compilers
-          "--extra-arg=-I/usr/local/include", -- <--- CRITICAL: Finds cs50.h
-          "--extra-arg=-L/usr/local/lib", -- Finds libcs50
+          "--background-index",
+          "--clang-tidy",
+          "--header-insertion=iwyu",
+          "--completion-style=detailed",
+          "--function-arg-placeholders",
+          "--fallback-style=llvm",
+          "--query-driver=/usr/bin/clang,/usr/bin/gcc",
+          "--extra-arg=-I/usr/local/include",
+          "--extra-arg=-L/usr/local/lib",
+        },
+        init_options = {
+          usePlaceholders = true,
+          completeUnimported = true,
+          clangdFileStatus = true,
+          -- CRITICAL: These options enable Doxygen parsing
+          completion = {
+            includeComments = true,
+            parseComments = true,
+          },
+          hover = {
+            includeComments = true,
+          },
         },
       },
     },
@@ -147,6 +166,7 @@ return {
         "typescript",
         "vim",
         "yaml",
+        "clangd",
       },
     },
   },
