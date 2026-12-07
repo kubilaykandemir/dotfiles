@@ -112,6 +112,11 @@ return {
   },
   "neovim/nvim-lspconfig",
   opts = {
+    keys = {
+      "K",
+      vim.lsp.buf.hover,
+      desc = "Hover",
+    },
     servers = {
       clangd = {
         cmd = {
@@ -129,6 +134,7 @@ return {
         init_options = {
           usePlaceholders = true,
           completeUnimported = true,
+          documentationProvider = true, -- Ensure docs are sent
           clangdFileStatus = true,
           -- CRITICAL: These options enable Doxygen parsing
           completion = {

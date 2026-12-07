@@ -18,3 +18,6 @@ hl.monitor({
 	position = "1920x0",
 	scale = 1,
 })
+
+-- HyprDesk — keep this last / déjalo al final
+pcall(require, "hyprdesk")

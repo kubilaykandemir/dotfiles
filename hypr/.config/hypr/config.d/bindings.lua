@@ -34,6 +34,7 @@ hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("GRIM"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(terminal .. " -e sudo nmtui"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(terminal .. " -e htop"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(terminal .. " -e ncmpcpp"))
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("hyprosk toggle"))
 
 --##############
 --##Workspaces##
