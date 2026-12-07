@@ -24,5 +24,4 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("wl-paste --type text --watch cliphist store") --Stores only text data
 	hl.exec_cmd("wl-paste --type image") --# Stores only image data
 	hl.exec_cmd("udiskie")
-	hl.exec_cmd("hyprosk daemon")
 end)
