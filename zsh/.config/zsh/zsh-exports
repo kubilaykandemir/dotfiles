@@ -19,6 +19,9 @@ export PATH="$HOME/.local/.node_modules/bin:$PATH"
 export DENO_INSTALL="$HOME/.local/.deno"
 export PATH="$DENO_INSTALL/bin:$PATH"
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+
+export SSH_ASKPASS=/usr/bin/ksshaskpass
+export SSH_ASKPASS_REQUIRE=prefer
 export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
 
 eval "$(fnm env)"

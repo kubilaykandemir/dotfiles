@@ -87,16 +87,22 @@ eval "$(fnm env --use-on-cd --shell zsh)"
 alias config='/usr/bin/git --git-dir=$HOME/dotfiles/ --work-tree=$HOME'
 
 # Start ssh-agent if not running
-if ! pgrep -u "$USER" ssh-agent > /dev/null; then
+#if ! pgrep -u "$USER" ssh-agent > /dev/null; then
     # Ensure the directory exists
-    mkdir -p "$XDG_RUNTIME_DIR"
+#    mkdir -p "$XDG_RUNTIME_DIR"
     # Start agent and save env to file
-    ssh-agent -t 1h > "$XDG_RUNTIME_DIR/ssh-agent.env"
-fi
+#    ssh-agent -t 1h > "$XDG_RUNTIME_DIR/ssh-agent.env"
+#fi
 
 # ONLY source if the file actually exists
-if [[ -f "$XDG_RUNTIME_DIR/ssh-agent.env" ]]; then
-    source "$XDG_RUNTIME_DIR/ssh-agent.env" >/dev/null
+#if [[ -f "$XDG_RUNTIME_DIR/ssh-agent.env" ]]; then
+#    source "$XDG_RUNTIME_DIR/ssh-agent.env" >/dev/null
+#fi
+
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.sock"
+if ! ssh-add -l > /dev/null 2>&1 && [[ ! -S "$SSH_AUTH_SOCK" ]]; then
+    rm -f "$SSH_AUTH_SOCK"
+    eval "$(setsid ssh-agent -s -a "$SSH_AUTH_SOCK" -t 1h)" > /dev/null
 fi   
 
 cat ~/scripts/asci/linux.txt
