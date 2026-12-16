@@ -19,7 +19,7 @@ hl.config({
 		kb_layout = "us,tr",
 		kb_variant = "",
 		kb_model = "",
-		kb_options = "grp:alt_shift_toggle",
+		kb_options = "grp:alt_shift_toggle,compose:menu",
 		kb_rules = "",
 
 		follow_mouse = 1,
